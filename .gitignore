@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Go
+/core/bin/
+*.test
+*.out
+
+# Xcode / XcodeGen
+/app/SleepyCleaner.xcodeproj/
+/app/.build/
+/app/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+
+# Local tooling
+.idea/
+.vscode/

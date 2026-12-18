@@ -1,0 +1,143 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  STATICCHECK_VERSION: v0.8.2
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  HOMEBREW_NO_ENV_HINTS: "1"
+
+jobs:
+  core:
+    name: Core (Go)
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Detect Go module
+        id: detect
+        run: |
+          if [ -f core/go.mod ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::core/go.mod is not present yet, skipping Go checks"
+          fi
+
+      - name: Set up Go
+        if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+          cache: true
+
+      - name: Check formatting
+        if: steps.detect.outputs.present == 'true'
+        working-directory: core
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then
+            echo "::error::gofmt is required for:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        if: steps.detect.outputs.present == 'true'
+        working-directory: core
+        run: go vet ./...
+
+      - name: Staticcheck
+        if: steps.detect.outputs.present == 'true'
+        working-directory: core
+        run: go run honnef.co/go/tools/cmd/staticcheck@${STATICCHECK_VERSION} ./...
+
+      - name: Test
+        if: steps.detect.outputs.present == 'true'
+        working-directory: core
+        run: go test -race ./...
+
+      - name: Build
+        if: steps.detect.outputs.present == 'true'
+        working-directory: core
+        run: CGO_ENABLED=0 go build -trimpath -o bin/sleepycore ./cmd/sleepycore
+
+  app:
+    name: App (SwiftUI)
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Detect app project
+        id: detect
+        run: |
+          if [ -f app/project.yml ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::app/project.yml is not present yet, skipping app checks"
+          fi
+
+      - name: Set up Go
+        if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: core/go.mod
+          cache-dependency-path: core/go.sum
+          cache: true
+
+      - name: Install build tools
+        if: steps.detect.outputs.present == 'true'
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          brew list swiftlint >/dev/null 2>&1 || brew install swiftlint
+          xcodegen --version
+          swiftlint version
+          swift --version
+
+      - name: Lint Swift
+        if: steps.detect.outputs.present == 'true'
+        run: make lint-swift
+
+      - name: Build and test
+        if: steps.detect.outputs.present == 'true'
+        run: make ci-app
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [core, app]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check required jobs
+        env:
+          CORE_RESULT: ${{ needs.core.result }}
+          APP_RESULT: ${{ needs.app.result }}
+        run: |
+          status=0
+          for result in "$CORE_RESULT" "$APP_RESULT"; do
+            case "$result" in
+              success|skipped) ;;
+              *) echo "::error::required job finished with '$result'"; status=1 ;;
+            esac
+          done
+          exit "$status"

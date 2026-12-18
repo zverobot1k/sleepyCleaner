@@ -29,8 +29,7 @@ func benchmarkTree(b *testing.B, dirs, filesPerDir int) string {
 
 func BenchmarkReadDir1000Entries(b *testing.B) {
 	dir := filepath.Join(benchmarkTree(b, 1, 1000), "d000")
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		count := 0
 		err := ReadDir(dir, func(Entry) bool {
 			count++
@@ -49,8 +48,7 @@ func BenchmarkPoolMeasure2000Files(b *testing.B) {
 	root := benchmarkTree(b, 100, 20)
 	const filesPerScan = 2000
 
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		pool := NewPool(context.Background(), 4)
 		var files int64
 		pool.Measure(&Tree{Path: root, OnDone: func(_ *Tree, totals Totals) { files = totals.Files }})
@@ -60,6 +58,5 @@ func BenchmarkPoolMeasure2000Files(b *testing.B) {
 			b.Fatalf("files = %d, want %d", files, filesPerScan)
 		}
 	}
-	b.StopTimer()
 	b.ReportMetric(float64(filesPerScan*b.N)/b.Elapsed().Seconds(), "files/s")
 }

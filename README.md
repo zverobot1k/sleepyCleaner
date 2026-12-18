@@ -53,9 +53,11 @@ sleepycore (Go, Contents/Helpers/sleepycore)
 
 | Бенчмарк | Время | Пропускная способность | Аллокации |
 |---|---|---|---|
-| `BenchmarkReadDir1000Entries` (чтение каталога из 1000 записей) | 0,58 мс | ~1,7 млн записей/с | 8 КБ |
-| `BenchmarkPoolMeasure2000Files` (обмер 2000 файлов в 4 воркера) | 1,9 мс | ~1,05 млн файлов/с | 54 КБ |
-| `BenchmarkScanSyntheticHome` (полный скан синтетического профиля) | 0,81 мс | ~1,26 млн файлов/с | 137 КБ |
+| `BenchmarkReadDir1000Entries` (чтение каталога из 1000 записей) | 0,6–1,1 мс | 0,9–1,7 млн записей/с | 8 КБ |
+| `BenchmarkPoolMeasure2000Files` (обмер 2000 файлов в 4 воркера) | 1,9–2,7 мс | 0,7–1,05 млн файлов/с | 54 КБ |
+| `BenchmarkScanSyntheticHome` (полный скан синтетического профиля) | 0,8–1,35 мс | 0,76–1,26 млн файлов/с | 137 КБ |
+
+Разброс — результат фоновой нагрузки на машину; цифры ниже приведены для порядка величин.
 
 Реальный домашний каталог на той же машине: 72 322 файла, 81 находка, 0,59 с; пиковый RSS процесса сканирования — около 18 МБ. Цифры зависят от содержимого диска и количества файлов.
 
@@ -68,21 +70,33 @@ sleepycore (Go, Contents/Helpers/sleepycore)
 
 Анимации отключаются при включённом «Уменьшении движения».
 
-## Разработка
+## Сборка и установка
 
-Нужны macOS 26, Xcode 26, Go 1.27+, [XcodeGen](https://github.com/yonaskolb/XcodeGen) и SwiftLint:
+Нужны macOS 26 (Apple Silicon), Xcode 26, Go 1.27+, [XcodeGen](https://github.com/yonaskolb/XcodeGen) и SwiftLint:
 
 ```sh
 brew install xcodegen swiftlint
+
+make install    # собрать Release и установить SleepyCleaner.app в /Applications
+open /Applications/SleepyCleaner.app
+```
+
+`make install` собирает Go-помощник, генерирует Xcode-проект, собирает Release-сборку приложения с уже встроенным `Contents/Helpers/sleepycore` и копирует готовый `SleepyCleaner.app` в `/Applications`. Установить в другую папку можно так: `INSTALL_DIR=~/Applications make install`. Если приложение уже запущено, цель аккуратно его закроет перед заменой.
+
+Готовый `.app` самодостаточен: Go-рантайм и все ресурсы лежат внутри бандла. Приложение подписано ad-hoc (`CODE_SIGN_IDENTITY=-`), поэтому на этой же машине запускается без предупреждений Gatekeeper. Для переноса на другой Mac понадобится собственная подпись Developer ID и notarization (либо правый клик → «Открыть» на принимающей стороне).
+
+## Разработка
+
+```sh
 make hooks      # подключить pre-push хук, запрещающий пуши в main
-make run        # собрать ядро и приложение, запустить
+make run        # собрать Debug-версию ядра и приложения, запустить
 make test       # тесты Go (-race) и Swift
 make lint       # gofmt, go vet, staticcheck, swift format, SwiftLint
 make bench      # бенчмарки Go-ядра
 make clean      # удалить артефакты сборки
 ```
 
-Go-помощник собирается без cgo (`CGO_ENABLED=0`) под `arm64` и встраивается в `.app/Contents/Helpers/sleepycore` пост-сборочным скриптом XcodeGen. Приложение собирается с ad-hoc подписью; для распространения нужна своя подпись и notarization.
+Go-помощник собирается без cgo (`CGO_ENABLED=0`) под `arm64` и встраивается в `.app/Contents/Helpers/sleepycore` пост-сборочным скриптом XcodeGen.
 
 ### Ветки и CI
 

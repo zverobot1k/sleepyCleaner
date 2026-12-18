@@ -1,0 +1,122 @@
+/* Общие строки */
+"app.name" = "SleepyCleaner";
+"common.close" = "Закрыть";
+"unit.seconds" = "с";
+
+/* Уровни риска */
+"risk.safe.title" = "Безопасно удалить";
+"risk.safe.explanation" = "Кэши, логи и артефакты сборки. Приложения создадут их заново, когда понадобится.";
+"risk.review.title" = "Требует проверки";
+"risk.review.explanation" = "Удалить можно, но что-то придётся скачать или настроить заново — либо приложение сейчас запущено.";
+"risk.dangerous.title" = "Опасно удалять";
+"risk.dangerous.explanation" = "Личные данные. SleepyCleaner не советует это удалять.";
+
+/* Разделы */
+"category.caches" = "Кэши";
+"category.developer" = "Инструменты разработчика";
+"category.browsers" = "Браузеры";
+"category.logs" = "Логи";
+"category.trash" = "Корзина";
+"category.largeFiles" = "Большие файлы";
+
+/* Экран покоя */
+"idle.title" = "Пусть Mac отдохнёт";
+"idle.subtitle" = "SleepyCleaner найдёт кэши, логи и большие файлы, которые занимают место. Он только смотрит — и никогда ничего не удаляет.";
+"idle.cta" = "Сканировать";
+"idle.footnote" = "Сканирование идёт локально, с низким приоритетом. Ничего не отправляется в сеть.";
+"idle.feature.readonly.title" = "Только чтение";
+"idle.feature.readonly.text" = "Мы не удаляем файлы — вы сами решаете, что с ними делать.";
+"idle.feature.categories.title" = "Кэши и большие файлы";
+"idle.feature.categories.text" = "Кэши приложений, инструментов разработчика и браузеров, логи, корзина и файлы от 250 МБ.";
+"idle.feature.risk.title" = "Три уровня риска";
+"idle.feature.risk.text" = "Сразу видно, что удалить безопасно, что стоит проверить, а что — личные данные.";
+
+/* Экран сканирования */
+"scanning.title" = "Сканируем…";
+"scanning.subtitle" = "Ищем, что занимает место. Первые находки появятся здесь.";
+"scanning.stat.files" = "Просмотрено файлов";
+"scanning.stat.items" = "Найдено";
+"scanning.stat.freeable" = "Безопасно освободить";
+"scanning.latest" = "Последние находки";
+"scanning.empty" = "Первые находки появятся здесь";
+"scanning.cancel" = "Остановить";
+"scanning.lowPriority" = "Скан идёт с низким приоритетом и не мешает работе";
+
+/* Экран результатов */
+"results.sidebar.overview" = "Обзор";
+"results.sidebar.sections" = "Разделы";
+"results.sidebar.all" = "Все находки";
+"results.canFree" = "Безопасно освободить";
+"results.totalFound" = "Всего найдено";
+"results.findingsCount" = "Находок: %d";
+"results.summaryLine" = "Находок: %d · Файлов просмотрено: %lld · %@";
+"results.rescan" = "Сканировать снова";
+"results.clearFilter" = "Сбросить фильтр";
+"results.riskFilterLabel" = "Фильтр: %@";
+"results.empty" = "В этом разделе пока ничего нет";
+"results.empty.filtered" = "Нет находок с таким уровнем риска";
+"results.cancelled.title" = "Сканирование остановлено";
+"results.cancelled.text" = "Показаны находки, которые успели найтись до остановки.";
+"results.inaccessible.title" = "Нет доступа к некоторым папкам";
+"results.inaccessible.text" = "Чтобы увидеть защищённые данные (например, «Документы», «Фильмы» или контейнер Safari), выдайте SleepyCleaner «Полный доступ к диску» в настройках конфиденциальности.";
+"results.inaccessible.count" = "Недоступно расположений: %d";
+"results.inaccessible.open" = "Открыть настройки";
+"results.inaccessible.more" = "и ещё %d";
+"results.omitted" = "Показаны не все большие файлы: ещё %d не вошли в список.";
+"results.reveal" = "Показать в Finder";
+"results.inspector.close" = "Закрыть";
+"results.riskLevel" = "Уровень риска";
+"results.size" = "Размер";
+"results.files" = "Файлов";
+"results.modified" = "Изменён";
+"results.path" = "Путь";
+"results.note.app_running" = "Приложение сейчас запущено: кэш может использоваться. Лучше закрыть его перед очисткой.";
+"results.footnote" = "SleepyCleaner ничего не удаляет: чтобы освободить место, откройте находку в Finder и удалите её самостоятельно.";
+
+/* Правила */
+"rule.app-caches.title" = "Кэши приложений";
+"rule.app-caches.explanation" = "Временные файлы приложений. Они создаются заново при необходимости — но кэш запущенного приложения лучше не трогать.";
+"rule.xcode-derived-data.title" = "DerivedData";
+"rule.xcode-derived-data.explanation" = "Промежуточные результаты сборки Xcode. Xcode соберёт проект заново.";
+"rule.xcode-archives.title" = "Архивы Xcode";
+"rule.xcode-archives.explanation" = "Архивы собранных приложений. Могут понадобиться для отправки в App Store или разбора крашей.";
+"rule.xcode-device-support.title" = "Поддержка устройств iOS";
+"rule.xcode-device-support.explanation" = "Отладочные символы для подключённых устройств. Xcode скачает их заново при подключении.";
+"rule.xcode-simulator-caches.title" = "Кэши симулятора";
+"rule.xcode-simulator-caches.explanation" = "Временные файлы CoreSimulator. Пересоздаются автоматически.";
+"rule.xcode-simulators.title" = "Симуляторы iOS";
+"rule.xcode-simulators.explanation" = "Образы и данные симуляторов. Перед удалением проверьте, нет ли там нужных данных.";
+"rule.npm-cache.title" = "Кэш npm";
+"rule.npm-cache.explanation" = "Скачанные пакеты npm. Устанавливаются заново при следующем npm install.";
+"rule.pnpm-store.title" = "Хранилище pnpm";
+"rule.pnpm-store.explanation" = "Содержимое pnpm store. Пакеты скачаются заново при необходимости.";
+"rule.cargo-cache.title" = "Кэш Cargo";
+"rule.cargo-cache.explanation" = "Скачанные крейты Rust. Cargo загрузит их заново.";
+"rule.gradle-cache.title" = "Кэш Gradle";
+"rule.gradle-cache.explanation" = "Зависимости и артефакты Gradle. Скачаются заново при следующей сборке.";
+"rule.maven-repo.title" = "Репозиторий Maven";
+"rule.maven-repo.explanation" = "Локальный репозиторий ~/.m2. Maven скачает зависимости заново, если они понадобятся.";
+"rule.user-logs.title" = "Логи приложений";
+"rule.user-logs.explanation" = "Журналы в ~/Library/Logs. Нужны только для диагностики.";
+"rule.browser-cache.title" = "Кэши браузеров";
+"rule.browser-cache.explanation" = "Кэш страниц, скриптов и GPU. Закладки, история и пароли не затрагиваются.";
+"rule.safari-container-cache.title" = "Кэш Safari";
+"rule.safari-container-cache.explanation" = "Кэш внутри контейнера Safari. Закладки, история и пароли не затрагиваются.";
+"rule.trash.title" = "Корзина";
+"rule.trash.explanation" = "Файлы, которые вы уже переместили в корзину. Проверьте, не нужно ли что-то вернуть.";
+"rule.large-file.title" = "Большой файл";
+"rule.large-file.explanation" = "Файл или пакет больше 250 МБ в ваших папках. Установщики и архивы можно скачать заново, остальное — ваши данные.";
+
+/* Ошибки */
+"error.title" = "Что-то пошло не так";
+"error.helper_unavailable.title" = "Не удалось запустить сканер";
+"error.helper_unavailable.text" = "Помощник sleepycore не найден внутри приложения. Пересоберите приложение.";
+"error.helper_exited.title" = "Сканер неожиданно завершился";
+"error.helper_exited.text" = "Помощник закрылся до окончания сканирования. Попробуйте ещё раз.";
+"error.protocol_version.title" = "Несовместимая версия";
+"error.protocol_version.text" = "Помощник говорит на другой версии протокола. Пересоберите приложение.";
+"error.scan_failed.title" = "Сканирование не удалось";
+"error.scan_failed.text" = "Сканер столкнулся с ошибкой. Попробуйте ещё раз.";
+"error.unknown.title" = "Неизвестная ошибка";
+"error.unknown.text" = "Попробуйте запустить сканирование ещё раз.";
+"error.retry" = "Попробовать снова";

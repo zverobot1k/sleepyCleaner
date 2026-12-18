@@ -1,41 +1,42 @@
 import SwiftUI
 
-/// Skeleton screen wired to the real scan session. The full interface arrives
-/// in the next change; this exists to prove the app talks to the Go helper.
+/// Root of the window: shows one of the four screens for the current phase.
 struct ContentView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text("SleepyCleaner")
-                .font(.largeTitle.weight(.semibold))
-            Text(statusText)
-                .foregroundStyle(.secondary)
-            Button("Сканировать") {
-                model.startScan()
-            }
-            .disabled(model.state.phase.isScanning)
-            if model.state.phase.isScanning {
-                Button("Остановить") {
-                    model.cancelScan()
-                }
+        ZStack {
+            switch model.state.phase {
+            case .idle:
+                IdleView()
+                    .transition(screenTransition)
+            case .scanning:
+                ScanningView()
+                    .transition(screenTransition)
+            case .results:
+                ResultsView()
+                    .transition(screenTransition)
+            case .failed(let code):
+                FailureView(code: code)
+                    .transition(screenTransition)
             }
         }
-        .padding(40)
-        .frame(minWidth: 560, minHeight: 400)
+        .background { CalmBackground() }
+        .frame(minWidth: 1_000, minHeight: 660)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.35), value: screenKind)
     }
 
-    private var statusText: String {
+    private var screenKind: Int {
         switch model.state.phase {
-        case .idle:
-            return "Готов к сканированию"
-        case .scanning:
-            return "Сканирование…"
-        case .results:
-            let count = model.state.summary?.itemsFound ?? model.state.items.count
-            return "Готово: найдено \(count)"
-        case .failed(let code):
-            return "Ошибка: \(code)"
+        case .idle: 0
+        case .scanning: 1
+        case .results: 2
+        case .failed: 3
         }
+    }
+
+    private var screenTransition: AnyTransition {
+        reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.985))
     }
 }

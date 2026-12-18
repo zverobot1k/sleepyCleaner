@@ -8,13 +8,15 @@ CORE_BIN := $(CORE_DIR)/bin/sleepycore
 XCODE_PROJECT := $(APP_DIR)/$(APP_NAME).xcodeproj
 DERIVED_DATA := $(APP_DIR)/.build
 APP_BUNDLE := $(DERIVED_DATA)/Build/Products/Debug/$(APP_NAME).app
+RELEASE_APP := $(DERIVED_DATA)/Build/Products/Release/$(APP_NAME).app
+INSTALL_DIR ?= /Applications
 STATICCHECK_VERSION ?= v0.8.2
 
 XCODEBUILD := xcodebuild -project $(XCODE_PROJECT) -scheme $(APP_NAME) \
 	-destination 'platform=macOS' -derivedDataPath $(DERIVED_DATA)
 
 .PHONY: help hooks protect core test-core lint-core bench xcodegen app-build run \
-	test-app lint-swift lint test ci-core ci-app clean
+	install test-app lint-swift lint test ci-core ci-app clean
 
 help: ## Показать список целей
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -52,6 +54,15 @@ app-build: core xcodegen ## Собрать приложение (с Go-ядро�
 
 run: app-build ## Собрать и запустить приложение
 	open "$(APP_BUNDLE)"
+
+install: core xcodegen ## Собрать Release и установить в /Applications (INSTALL_DIR)
+	$(XCODEBUILD) -configuration Release -quiet build
+	@if [ -d "$(INSTALL_DIR)/$(APP_NAME).app" ]; then \
+		pkill -x $(APP_NAME) 2>/dev/null || true; \
+		rm -rf "$(INSTALL_DIR)/$(APP_NAME).app"; \
+	fi
+	ditto "$(RELEASE_APP)" "$(INSTALL_DIR)/$(APP_NAME).app"
+	@echo "Установлено: $(INSTALL_DIR)/$(APP_NAME).app — запуск: open \"$(INSTALL_DIR)/$(APP_NAME).app\""
 
 test-app: core xcodegen ## Юнит-тесты Swift
 	$(XCODEBUILD) -configuration Debug -quiet test

@@ -44,15 +44,13 @@ func BenchmarkScanSyntheticHome(b *testing.B) {
 	}
 
 	var summary protocol.Summary
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		got, err := Run(context.Background(), cfg, func(protocol.Event) error { return nil })
 		if err != nil {
 			b.Fatalf("Run: %v", err)
 		}
 		summary = got
 	}
-	b.StopTimer()
 	if summary.ItemsFound != 60 {
 		b.Fatalf("ItemsFound = %d, want 60", summary.ItemsFound)
 	}

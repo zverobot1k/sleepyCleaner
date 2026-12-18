@@ -67,8 +67,7 @@ test: test-core test-app ## Все тесты
 
 ci-core: lint-core test-core ## Проверки Go-ядра (как в CI)
 
-ci-app: lint-swift ## Сборка и тесты приложения (как в CI)
-	$(XCODEBUILD) -configuration Debug -quiet build
+ci-app: lint-swift app-build ## Сборка и тесты приложения (как в CI)
 	$(XCODEBUILD) -configuration Debug -quiet test
 
 clean: ## Удалить артефакты сборки

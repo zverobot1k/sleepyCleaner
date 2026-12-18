@@ -1,0 +1,122 @@
+/* Shared strings */
+"app.name" = "SleepyCleaner";
+"common.close" = "Close";
+"unit.seconds" = "s";
+
+/* Risk levels */
+"risk.safe.title" = "Safe to delete";
+"risk.safe.explanation" = "Caches, logs and build artifacts. Apps recreate them when needed.";
+"risk.review.title" = "Needs review";
+"risk.review.explanation" = "You can delete it, but something may need to be downloaded or set up again — or the app is running.";
+"risk.dangerous.title" = "Unsafe to delete";
+"risk.dangerous.explanation" = "Personal data. SleepyCleaner does not recommend deleting it.";
+
+/* Sections */
+"category.caches" = "Caches";
+"category.developer" = "Developer tools";
+"category.browsers" = "Browsers";
+"category.logs" = "Logs";
+"category.trash" = "Trash";
+"category.largeFiles" = "Large files";
+
+/* Idle screen */
+"idle.title" = "Let your Mac rest";
+"idle.subtitle" = "SleepyCleaner finds caches, logs and large files that take up space. It only looks — and never deletes anything.";
+"idle.cta" = "Scan";
+"idle.footnote" = "Scanning runs locally at low priority. Nothing is sent over the network.";
+"idle.feature.readonly.title" = "Read-only";
+"idle.feature.readonly.text" = "We never delete files — you decide what to do with them.";
+"idle.feature.categories.title" = "Caches and large files";
+"idle.feature.categories.text" = "App, developer and browser caches, logs, Trash and files over 250 MB.";
+"idle.feature.risk.title" = "Three risk levels";
+"idle.feature.risk.text" = "See at a glance what is safe to delete, what needs review and what is personal data.";
+
+/* Scanning screen */
+"scanning.title" = "Scanning…";
+"scanning.subtitle" = "Looking for things that take up space. First findings will appear here.";
+"scanning.stat.files" = "Files scanned";
+"scanning.stat.items" = "Found";
+"scanning.stat.freeable" = "Safe to free";
+"scanning.latest" = "Latest findings";
+"scanning.empty" = "First findings will appear here";
+"scanning.cancel" = "Stop";
+"scanning.lowPriority" = "The scan runs at low priority and stays out of your way";
+
+/* Results screen */
+"results.sidebar.overview" = "Overview";
+"results.sidebar.sections" = "Sections";
+"results.sidebar.all" = "All findings";
+"results.canFree" = "Safe to free";
+"results.totalFound" = "Total found";
+"results.findingsCount" = "Findings: %d";
+"results.summaryLine" = "Findings: %d · Files scanned: %lld · %@";
+"results.rescan" = "Scan again";
+"results.clearFilter" = "Clear filter";
+"results.riskFilterLabel" = "Filter: %@";
+"results.empty" = "Nothing in this section yet";
+"results.empty.filtered" = "No findings with this risk level";
+"results.cancelled.title" = "Scan stopped";
+"results.cancelled.text" = "Showing findings collected before the scan stopped.";
+"results.inaccessible.title" = "Some folders are not accessible";
+"results.inaccessible.text" = "To see protected data (for example Documents, Movies or the Safari container), grant SleepyCleaner Full Disk Access in Privacy settings.";
+"results.inaccessible.count" = "Inaccessible locations: %d";
+"results.inaccessible.open" = "Open Settings";
+"results.inaccessible.more" = "and %d more";
+"results.omitted" = "Not all large files are shown: %d more are hidden.";
+"results.reveal" = "Show in Finder";
+"results.inspector.close" = "Close";
+"results.riskLevel" = "Risk level";
+"results.size" = "Size";
+"results.files" = "Files";
+"results.modified" = "Modified";
+"results.path" = "Path";
+"results.note.app_running" = "The app is running right now: this cache may be in use. Quit it before clearing.";
+"results.footnote" = "SleepyCleaner never deletes anything: to free up space, reveal a finding in Finder and remove it yourself.";
+
+/* Rules */
+"rule.app-caches.title" = "App caches";
+"rule.app-caches.explanation" = "Temporary files apps create. They are rebuilt when needed — but avoid clearing the cache of an app that is running.";
+"rule.xcode-derived-data.title" = "DerivedData";
+"rule.xcode-derived-data.explanation" = "Xcode build intermediates. Xcode rebuilds the project when needed.";
+"rule.xcode-archives.title" = "Xcode Archives";
+"rule.xcode-archives.explanation" = "Archives of built apps. You may need them for App Store uploads or crash symbolication.";
+"rule.xcode-device-support.title" = "iOS DeviceSupport";
+"rule.xcode-device-support.explanation" = "Debug symbols for connected devices. Xcode downloads them again when a device is connected.";
+"rule.xcode-simulator-caches.title" = "Simulator caches";
+"rule.xcode-simulator-caches.explanation" = "CoreSimulator temporary files. Recreated automatically.";
+"rule.xcode-simulators.title" = "iOS Simulators";
+"rule.xcode-simulators.explanation" = "Simulator images and data. Check for anything you still need before removing.";
+"rule.npm-cache.title" = "npm cache";
+"rule.npm-cache.explanation" = "Downloaded npm packages. Fetched again on the next npm install.";
+"rule.pnpm-store.title" = "pnpm store";
+"rule.pnpm-store.explanation" = "Contents of the pnpm store. Packages are downloaded again when needed.";
+"rule.cargo-cache.title" = "Cargo cache";
+"rule.cargo-cache.explanation" = "Downloaded Rust crates. Cargo fetches them again.";
+"rule.gradle-cache.title" = "Gradle cache";
+"rule.gradle-cache.explanation" = "Gradle dependencies and artifacts. Downloaded again on the next build.";
+"rule.maven-repo.title" = "Maven repository";
+"rule.maven-repo.explanation" = "Local ~/.m2 repository. Maven re-downloads dependencies when needed.";
+"rule.user-logs.title" = "App logs";
+"rule.user-logs.explanation" = "Logs in ~/Library/Logs. Only needed for troubleshooting.";
+"rule.browser-cache.title" = "Browser caches";
+"rule.browser-cache.explanation" = "Page, script and GPU caches. Bookmarks, history and passwords are untouched.";
+"rule.safari-container-cache.title" = "Safari cache";
+"rule.safari-container-cache.explanation" = "Cache inside the Safari container. Bookmarks, history and passwords are untouched.";
+"rule.trash.title" = "Trash";
+"rule.trash.explanation" = "Files you already moved to the Trash. Check whether you still need something back.";
+"rule.large-file.title" = "Large file";
+"rule.large-file.explanation" = "A file or package over 250 MB in your folders. Installers and archives can be re-downloaded; everything else is your data.";
+
+/* Errors */
+"error.title" = "Something went wrong";
+"error.helper_unavailable.title" = "Could not start the scanner";
+"error.helper_unavailable.text" = "The sleepycore helper is missing from the app bundle. Rebuild the app.";
+"error.helper_exited.title" = "The scanner exited unexpectedly";
+"error.helper_exited.text" = "The helper closed before the scan finished. Please try again.";
+"error.protocol_version.title" = "Incompatible version";
+"error.protocol_version.text" = "The helper speaks another protocol version. Rebuild the app.";
+"error.scan_failed.title" = "The scan failed";
+"error.scan_failed.text" = "The scanner ran into an error. Please try again.";
+"error.unknown.title" = "Unknown error";
+"error.unknown.text" = "Try scanning again.";
+"error.retry" = "Try again";
